@@ -1,0 +1,523 @@
+docker_volume.postgres_data: Refreshing state... [id=tf-ssed-postgres-data]
+docker_image.frontend: Refreshing state... [id=sha256:f37499fdd82f30b8c1241e83bdc2cd32d0869a41e73c2ab07ae737bf02305fb3localhost:5000/ssed-frontend:1.0.0]
+docker_image.backend: Refreshing state... [id=sha256:7d3d759164e2e30efc0fc944c99693de29d8a54f2ae2e7a73eadeb3faeac30e2localhost:5000/ssed-backend:1.0.0]
+docker_image.postgres: Refreshing state... [id=sha256:81e77a4833487b8132fe4b00bedd39dc3f74b8641e387f19312a48f7de218c2epostgres:16-alpine]
+docker_image.redis: Refreshing state... [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fberedis:7-alpine]
+docker_network.taskflow: Refreshing state... [id=99ea32facd60f5dff773668e5a1fc025b09e65e666eaab244df9dd7148690964]
+docker_container.redis: Refreshing state... [id=3bce8647de399c8f83dff074c51080241730623dd04beebe0d3be28790749202]
+docker_container.postgres: Refreshing state... [id=ce445ed5d2947aa0f5afa2b1fd87147a9644d35c3ab0408df5c54326c6398464]
+docker_container.backend: Refreshing state... [id=18861d465110589bb089d17ad6578689bbd1b130606df7bdc71ba458269bdb42]
+docker_container.frontend: Refreshing state... [id=89dcfb2759c7d0385990b9261f330c9914c96e2c99ff4029bd05db03060a682a]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # docker_container.backend will be destroyed
+  - resource "docker_container" "backend" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "npm",
+          - "start",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [
+          - "docker-entrypoint.sh",
+        ] -> null
+      - env                                         = [
+          - "DATABASE_URL=postgresql://taskflow_user:change_this_db_password@postgres:5432/taskflow",
+          - "JWT_SECRET=replace_with_a_long_random_secret",
+          - "PORT=3000",
+          - "POSTGRES_DB=taskflow",
+          - "POSTGRES_PASSWORD=change_this_db_password",
+          - "POSTGRES_USER=taskflow_user",
+          - "REDIS_URL=redis://redis:6379",
+        ] -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "18861d465110" -> null
+      - id                                          = "18861d465110589bb089d17ad6578689bbd1b130606df7bdc71ba458269bdb42" -> null
+      - image                                       = "sha256:7d3d759164e2e30efc0fc944c99693de29d8a54f2ae2e7a73eadeb3faeac30e2" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "local" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_reservation                          = 0 -> null
+      - memory_swap                                 = 0 -> null
+      - must_run                                    = true -> null
+      - name                                        = "tf-ssed-backend" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.21.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.21.0.4"
+              - ip_prefix_length          = 16
+              - mac_address               = "8a:8f:1c:9f:f8:4f"
+              - network_name              = "tf-ssed-network"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "unless-stopped" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - wait                                        = false -> null
+      - wait_timeout                                = 60 -> null
+      - working_dir                                 = "/app" -> null
+        # (7 unchanged attributes hidden)
+
+      - labels {
+          - label = "project" -> null
+          - value = "TaskFlow" -> null
+        }
+
+      - networks_advanced {
+          - aliases      = [
+              - "backend",
+            ] -> null
+          - name         = "tf-ssed-network" -> null
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.frontend will be destroyed
+  - resource "docker_container" "frontend" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "nginx",
+          - "-g",
+          - "daemon off;",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [
+          - "/docker-entrypoint.sh",
+        ] -> null
+      - env                                         = [] -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "89dcfb2759c7" -> null
+      - id                                          = "89dcfb2759c7d0385990b9261f330c9914c96e2c99ff4029bd05db03060a682a" -> null
+      - image                                       = "sha256:f37499fdd82f30b8c1241e83bdc2cd32d0869a41e73c2ab07ae737bf02305fb3" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "local" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_reservation                          = 0 -> null
+      - memory_swap                                 = 0 -> null
+      - must_run                                    = true -> null
+      - name                                        = "tf-ssed-frontend" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.21.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.21.0.5"
+              - ip_prefix_length          = 16
+              - mac_address               = "e2:16:3e:85:22:54"
+              - network_name              = "tf-ssed-network"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "unless-stopped" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_signal                                 = "SIGQUIT" -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - wait                                        = false -> null
+      - wait_timeout                                = 60 -> null
+      - working_dir                                 = "/" -> null
+        # (6 unchanged attributes hidden)
+
+      - labels {
+          - label = "environment" -> null
+          - value = "staging" -> null
+        }
+      - labels {
+          - label = "project" -> null
+          - value = "TaskFlow" -> null
+        }
+
+      - networks_advanced {
+          - aliases      = [
+              - "frontend",
+            ] -> null
+          - name         = "tf-ssed-network" -> null
+            # (3 unchanged attributes hidden)
+        }
+
+      - ports {
+          - external = 8082 -> null
+          - internal = 80 -> null
+          - ip       = "0.0.0.0" -> null
+          - protocol = "tcp" -> null
+        }
+    }
+
+  # docker_container.postgres will be destroyed
+  - resource "docker_container" "postgres" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "postgres",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [
+          - "docker-entrypoint.sh",
+        ] -> null
+      - env                                         = [
+          - "POSTGRES_DB=taskflow",
+          - "POSTGRES_PASSWORD=change_this_db_password",
+          - "POSTGRES_USER=taskflow_user",
+        ] -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "ce445ed5d294" -> null
+      - id                                          = "ce445ed5d2947aa0f5afa2b1fd87147a9644d35c3ab0408df5c54326c6398464" -> null
+      - image                                       = "sha256:81e77a4833487b8132fe4b00bedd39dc3f74b8641e387f19312a48f7de218c2e" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "local" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_reservation                          = 0 -> null
+      - memory_swap                                 = 0 -> null
+      - must_run                                    = true -> null
+      - name                                        = "tf-ssed-postgres" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.21.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.21.0.3"
+              - ip_prefix_length          = 16
+              - mac_address               = "e6:13:f6:dd:b8:e2"
+              - network_name              = "tf-ssed-network"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "unless-stopped" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_signal                                 = "SIGINT" -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - wait                                        = true -> null
+      - wait_timeout                                = 120 -> null
+      - working_dir                                 = "/" -> null
+        # (6 unchanged attributes hidden)
+
+      - healthcheck {
+          - interval       = "5s" -> null
+          - retries        = 10 -> null
+          - start_interval = "0s" -> null
+          - start_period   = "0s" -> null
+          - test           = [
+              - "CMD-SHELL",
+              - "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB",
+            ] -> null
+          - timeout        = "5s" -> null
+        }
+
+      - labels {
+          - label = "project" -> null
+          - value = "TaskFlow" -> null
+        }
+
+      - networks_advanced {
+          - aliases      = [
+              - "postgres",
+            ] -> null
+          - name         = "tf-ssed-network" -> null
+            # (3 unchanged attributes hidden)
+        }
+
+      - upload {
+          - content        = <<-EOT
+                CREATE TABLE IF NOT EXISTS users (
+                  id SERIAL PRIMARY KEY,
+                  name VARCHAR(100) NOT NULL,
+                  email VARCHAR(255) UNIQUE NOT NULL,
+                  password_hash TEXT NOT NULL,
+                  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+                );
+                
+                CREATE TABLE IF NOT EXISTS tasks (
+                  id SERIAL PRIMARY KEY,
+                  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                  title VARCHAR(200) NOT NULL,
+                  description TEXT NOT NULL DEFAULT '',
+                  status VARCHAR(20) NOT NULL DEFAULT 'Pending'
+                    CHECK (status IN ('Pending', 'In Progress', 'Completed')),
+                  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+                  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+                );
+                
+                CREATE INDEX IF NOT EXISTS idx_tasks_user_id ON tasks(user_id);
+            EOT -> null
+          - executable     = false -> null
+          - file           = "/docker-entrypoint-initdb.d/init.sql" -> null
+            # (4 unchanged attributes hidden)
+        }
+
+      - volumes {
+          - container_path = "/var/lib/postgresql/data" -> null
+          - read_only      = false -> null
+          - volume_name    = "tf-ssed-postgres-data" -> null
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # docker_container.redis will be destroyed
+  - resource "docker_container" "redis" {
+      - attach                                      = false -> null
+      - command                                     = [
+          - "redis-server",
+        ] -> null
+      - container_read_refresh_timeout_milliseconds = 15000 -> null
+      - cpu_shares                                  = 0 -> null
+      - dns                                         = [] -> null
+      - dns_opts                                    = [] -> null
+      - dns_search                                  = [] -> null
+      - entrypoint                                  = [
+          - "docker-entrypoint.sh",
+        ] -> null
+      - env                                         = [] -> null
+      - group_add                                   = [] -> null
+      - hostname                                    = "3bce8647de39" -> null
+      - id                                          = "3bce8647de399c8f83dff074c51080241730623dd04beebe0d3be28790749202" -> null
+      - image                                       = "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe" -> null
+      - init                                        = false -> null
+      - ipc_mode                                    = "private" -> null
+      - log_driver                                  = "local" -> null
+      - log_opts                                    = {} -> null
+      - logs                                        = false -> null
+      - max_retry_count                             = 0 -> null
+      - memory                                      = 0 -> null
+      - memory_reservation                          = 0 -> null
+      - memory_swap                                 = 0 -> null
+      - must_run                                    = true -> null
+      - name                                        = "tf-ssed-redis" -> null
+      - network_data                                = [
+          - {
+              - gateway                   = "172.21.0.1"
+              - global_ipv6_prefix_length = 0
+              - ip_address                = "172.21.0.2"
+              - ip_prefix_length          = 16
+              - mac_address               = "16:db:4b:38:04:ee"
+              - network_name              = "tf-ssed-network"
+                # (2 unchanged attributes hidden)
+            },
+        ] -> null
+      - network_mode                                = "bridge" -> null
+      - privileged                                  = false -> null
+      - publish_all_ports                           = false -> null
+      - read_only                                   = false -> null
+      - remove_volumes                              = true -> null
+      - restart                                     = "unless-stopped" -> null
+      - rm                                          = false -> null
+      - runtime                                     = "runc" -> null
+      - security_opts                               = [] -> null
+      - shm_size                                    = 64 -> null
+      - start                                       = true -> null
+      - stdin_open                                  = false -> null
+      - stop_timeout                                = 0 -> null
+      - storage_opts                                = {} -> null
+      - sysctls                                     = {} -> null
+      - tmpfs                                       = {} -> null
+      - tty                                         = false -> null
+      - wait                                        = true -> null
+      - wait_timeout                                = 120 -> null
+      - working_dir                                 = "/data" -> null
+        # (7 unchanged attributes hidden)
+
+      - healthcheck {
+          - interval       = "5s" -> null
+          - retries        = 10 -> null
+          - start_interval = "0s" -> null
+          - start_period   = "0s" -> null
+          - test           = [
+              - "CMD",
+              - "redis-cli",
+              - "ping",
+            ] -> null
+          - timeout        = "5s" -> null
+        }
+
+      - labels {
+          - label = "project" -> null
+          - value = "TaskFlow" -> null
+        }
+
+      - networks_advanced {
+          - aliases      = [
+              - "redis",
+            ] -> null
+          - name         = "tf-ssed-network" -> null
+            # (3 unchanged attributes hidden)
+        }
+    }
+
+  # docker_image.backend will be destroyed
+  - resource "docker_image" "backend" {
+      - id           = "sha256:7d3d759164e2e30efc0fc944c99693de29d8a54f2ae2e7a73eadeb3faeac30e2localhost:5000/ssed-backend:1.0.0" -> null
+      - image_id     = "sha256:7d3d759164e2e30efc0fc944c99693de29d8a54f2ae2e7a73eadeb3faeac30e2" -> null
+      - keep_locally = true -> null
+      - name         = "localhost:5000/ssed-backend:1.0.0" -> null
+      - repo_digest  = "localhost:5000/ssed-backend@sha256:7d3d759164e2e30efc0fc944c99693de29d8a54f2ae2e7a73eadeb3faeac30e2" -> null
+    }
+
+  # docker_image.frontend will be destroyed
+  - resource "docker_image" "frontend" {
+      - id           = "sha256:f37499fdd82f30b8c1241e83bdc2cd32d0869a41e73c2ab07ae737bf02305fb3localhost:5000/ssed-frontend:1.0.0" -> null
+      - image_id     = "sha256:f37499fdd82f30b8c1241e83bdc2cd32d0869a41e73c2ab07ae737bf02305fb3" -> null
+      - keep_locally = true -> null
+      - name         = "localhost:5000/ssed-frontend:1.0.0" -> null
+      - repo_digest  = "localhost:5000/ssed-frontend@sha256:f37499fdd82f30b8c1241e83bdc2cd32d0869a41e73c2ab07ae737bf02305fb3" -> null
+    }
+
+  # docker_image.postgres will be destroyed
+  - resource "docker_image" "postgres" {
+      - id           = "sha256:81e77a4833487b8132fe4b00bedd39dc3f74b8641e387f19312a48f7de218c2epostgres:16-alpine" -> null
+      - image_id     = "sha256:81e77a4833487b8132fe4b00bedd39dc3f74b8641e387f19312a48f7de218c2e" -> null
+      - keep_locally = true -> null
+      - name         = "postgres:16-alpine" -> null
+      - repo_digest  = "postgres@sha256:81e77a4833487b8132fe4b00bedd39dc3f74b8641e387f19312a48f7de218c2e" -> null
+    }
+
+  # docker_image.redis will be destroyed
+  - resource "docker_image" "redis" {
+      - id           = "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fberedis:7-alpine" -> null
+      - image_id     = "sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe" -> null
+      - keep_locally = true -> null
+      - name         = "redis:7-alpine" -> null
+      - repo_digest  = "redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe" -> null
+    }
+
+  # docker_network.taskflow will be destroyed
+  - resource "docker_network" "taskflow" {
+      - attachable   = false -> null
+      - driver       = "bridge" -> null
+      - id           = "99ea32facd60f5dff773668e5a1fc025b09e65e666eaab244df9dd7148690964" -> null
+      - ingress      = false -> null
+      - internal     = false -> null
+      - ipam_driver  = "default" -> null
+      - ipam_options = {} -> null
+      - ipv6         = false -> null
+      - name         = "tf-ssed-network" -> null
+      - options      = {
+          - "com.docker.network.enable_ipv4" = "true"
+          - "com.docker.network.enable_ipv6" = "false"
+        } -> null
+      - scope        = "local" -> null
+
+      - ipam_config {
+          - aux_address = {} -> null
+          - gateway     = "172.21.0.1" -> null
+          - subnet      = "172.21.0.0/16" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # docker_volume.postgres_data will be destroyed
+  - resource "docker_volume" "postgres_data" {
+      - driver      = "local" -> null
+      - driver_opts = {} -> null
+      - id          = "tf-ssed-postgres-data" -> null
+      - mountpoint  = "/var/lib/docker/volumes/tf-ssed-postgres-data/_data" -> null
+      - name        = "tf-ssed-postgres-data" -> null
+    }
+
+Plan: 0 to add, 0 to change, 10 to destroy.
+
+Changes to Outputs:
+  - app_url         = "http://localhost:8082" -> null
+  - container_names = [
+      - "tf-ssed-frontend",
+      - "tf-ssed-backend",
+      - "tf-ssed-postgres",
+      - "tf-ssed-redis",
+    ] -> null
+  - health_endpoint = "http://localhost:8082/health" -> null
+  - network_name    = "tf-ssed-network" -> null
+
+Do you really want to destroy all resources?
+  Terraform will destroy all your managed infrastructure, as shown above.
+  There is no undo. Only 'yes' will be accepted to confirm.
+
+  Enter a value: 
+docker_container.frontend: Destroying... [id=89dcfb2759c7d0385990b9261f330c9914c96e2c99ff4029bd05db03060a682a]
+docker_container.frontend: Destruction complete after 1s
+docker_image.frontend: Destroying... [id=sha256:f37499fdd82f30b8c1241e83bdc2cd32d0869a41e73c2ab07ae737bf02305fb3localhost:5000/ssed-frontend:1.0.0]
+docker_container.backend: Destroying... [id=18861d465110589bb089d17ad6578689bbd1b130606df7bdc71ba458269bdb42]
+docker_image.frontend: Destruction complete after 0s
+docker_container.backend: Destruction complete after 0s
+docker_image.backend: Destroying... [id=sha256:7d3d759164e2e30efc0fc944c99693de29d8a54f2ae2e7a73eadeb3faeac30e2localhost:5000/ssed-backend:1.0.0]
+docker_container.redis: Destroying... [id=3bce8647de399c8f83dff074c51080241730623dd04beebe0d3be28790749202]
+docker_container.postgres: Destroying... [id=ce445ed5d2947aa0f5afa2b1fd87147a9644d35c3ab0408df5c54326c6398464]
+docker_image.backend: Destruction complete after 0s
+docker_container.postgres: Destruction complete after 1s
+docker_volume.postgres_data: Destroying... [id=tf-ssed-postgres-data]
+docker_image.postgres: Destroying... [id=sha256:81e77a4833487b8132fe4b00bedd39dc3f74b8641e387f19312a48f7de218c2epostgres:16-alpine]
+docker_image.postgres: Destruction complete after 0s
+docker_container.redis: Destruction complete after 1s
+docker_network.taskflow: Destroying... [id=99ea32facd60f5dff773668e5a1fc025b09e65e666eaab244df9dd7148690964]
+docker_image.redis: Destroying... [id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fberedis:7-alpine]
+docker_image.redis: Destruction complete after 0s
+docker_volume.postgres_data: Destruction complete after 2s
+docker_network.taskflow: Destruction complete after 2s
+
+Destroy complete! Resources: 10 destroyed.
