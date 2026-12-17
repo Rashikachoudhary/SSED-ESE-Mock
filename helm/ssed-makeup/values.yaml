@@ -1,0 +1,30 @@
+replicaCount: 3
+
+image:
+  repository: localhost:5000/ssed-frontend
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 80
+
+backend:
+  replicaCount: 1
+  image:
+    repository: localhost:5000/ssed-backend
+    tag: "1.0.0"
+    pullPolicy: IfNotPresent
+  port: 3000
+
+postgres:
+  image: postgres:16-alpine
+  port: 5432
+  database: taskflow
+  username: taskflow_user
+  storage: 1Gi
+
+redis:
+  image: redis:7-alpine
+  port: 6379
